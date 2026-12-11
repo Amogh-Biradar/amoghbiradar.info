@@ -65,3 +65,12 @@
 .skip-link:focus{transform:translateY(0)}
 main:focus{outline:none}
 @media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
+
+.feature-card,.index-card{position:relative;transition:background-color .18s ease}
+.feature-card:before,.index-card:before{content:'';position:absolute;top:-1px;left:0;width:0;height:3px;background:var(--blue);transition:width .22s cubic-bezier(.22,.8,.28,1)}
+.feature-card:hover,.feature-card:focus-visible,.index-card:hover,.index-card:focus-visible{background:rgba(45,103,255,.07)}
+.feature-card:hover:before,.feature-card:focus-visible:before,.index-card:hover:before,.index-card:focus-visible:before{width:100%}
+.feature-card:focus-visible h3,.index-card:focus-visible h2{color:#8dabff}
+.feature-card b,.index-card>div:first-child b{display:inline-block;transition:transform .18s ease,color .18s ease}
+.feature-card:hover b,.feature-card:focus-visible b,.index-card:hover>div:first-child b,.index-card:focus-visible>div:first-child b{color:var(--signal);transform:translate(3px,-3px)}
+@media(prefers-reduced-motion:reduce){.feature-card,.index-card,.feature-card:before,.index-card:before,.feature-card b,.index-card>div:first-child b{transition:none}.feature-card:hover b,.feature-card:focus-visible b,.index-card:hover>div:first-child b,.index-card:focus-visible>div:first-child b{transform:none}}
